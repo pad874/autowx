@@ -1,0 +1,32 @@
+{
+  "name": "autowx",
+  "version": "0.1.0",
+  "description": "WeChat RPA Platform - OCR-based",
+  "main": "./dist/main/index.js",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "preview": "electron-vite preview",
+    "lint": "eslint . --ext .ts,.tsx --fix"
+  },
+  "dependencies": {
+    "screenshot-desktop": "^1.12.7",
+    "sharp": "^0.33.4",
+    "tesseract.js": "^5.1.1",
+    "ffi-napi": "^4.0.3",
+    "ref-napi": "^3.0.3",
+    "ref-struct-napi": "^1.0.2"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-vite": "^2.1.0",
+    "electron-builder": "^24.13.3",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "typescript": "^5.5.0",
+    "@vitejs/plugin-react": "^4.3.0",
+    "vite": "^5.3.0"
+  }
+}

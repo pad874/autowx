@@ -1,0 +1,229 @@
+:root {
+  --win-bg: #f3f3f3;
+  --win-surface: #ffffff;
+  --win-surface-hover: #f9f9f9;
+  --win-border: #e5e5e5;
+  --win-border-strong: #cccccc;
+  --win-text: #1a1a1a;
+  --win-text-secondary: #616161;
+  --win-text-tertiary: #999999;
+  --win-accent: #0078d4;
+  --win-accent-hover: #106ebe;
+  --win-danger: #c42b1c;
+  --win-danger-hover: #a4261c;
+  --win-success: #0f7b0f;
+  --win-radius: 8px;
+  --win-radius-sm: 4px;
+  --win-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  --win-shadow-elevated: 0 8px 32px rgba(0,0,0,0.12);
+  --win-font: 'Segoe UI', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
+  --win-font-size: 13px;
+  --win-transition: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --titlebar-height: 32px;
+  --statusbar-height: 24px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  font-family: var(--win-font);
+  font-size: var(--win-font-size);
+  color: var(--win-text);
+  background: var(--win-bg);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font-family: var(--win-font);
+  cursor: pointer;
+  border: none;
+  outline: none;
+  font-size: var(--win-font-size);
+}
+
+.win-frame {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  border-radius: var(--win-radius);
+  overflow: hidden;
+  box-shadow: var(--win-shadow-elevated);
+  background: var(--win-bg);
+}
+
+.win-titlebar {
+  display: flex;
+  align-items: center;
+  height: var(--titlebar-height);
+  background: var(--win-surface);
+  border-bottom: 1px solid var(--win-border);
+  -webkit-app-region: drag;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.titlebar-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-left: 12px;
+}
+
+.titlebar-icon {
+  font-size: 14px;
+  color: var(--win-accent);
+}
+
+.titlebar-title {
+  font-size: 12px;
+  color: var(--win-text-secondary);
+}
+
+.titlebar-center {
+  flex: 1;
+}
+
+.titlebar-right {
+  display: flex;
+  align-items: center;
+  -webkit-app-region: no-drag;
+}
+
+.titlebar-btn {
+  width: 46px;
+  height: var(--titlebar-height);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  color: var(--win-text-secondary);
+  font-size: 12px;
+  transition: background var(--win-transition);
+}
+
+.titlebar-btn:hover {
+  background: var(--win-surface-hover);
+}
+
+.titlebar-btn.close:hover {
+  background: var(--win-danger);
+  color: white;
+}
+
+.align-btn {
+  width: auto;
+  padding: 0 12px;
+  font-size: 14px;
+  border-right: 1px solid var(--win-border);
+  margin-right: 2px;
+}
+
+.win-body {
+  flex: 1;
+  overflow: hidden;
+}
+
+.win-statusbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: var(--statusbar-height);
+  padding: 0 12px;
+  background: var(--win-surface);
+  border-top: 1px solid var(--win-border);
+  font-size: 11px;
+  color: var(--win-text-tertiary);
+  flex-shrink: 0;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.status-dot.connected {
+  background: var(--win-success);
+}
+
+.status-dot.disconnected {
+  background: var(--win-text-tertiary);
+}
+
+.status-sep {
+  color: var(--win-border);
+}
+
+.app-layout {
+  display: flex;
+  height: 100%;
+}
+
+.app-sidebar {
+  width: 320px;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--win-border);
+  background: var(--win-surface);
+  overflow: hidden;
+}
+
+.sidebar-header {
+  padding: 12px;
+  border-bottom: 1px solid var(--win-border);
+}
+
+.sidebar-header h3 {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.app-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+  padding: 16px;
+  background: var(--win-bg);
+}
+
+.error-banner {
+  padding: 8px 12px;
+  background: #fde7e9;
+  color: var(--win-danger);
+  border-radius: var(--win-radius-sm);
+  margin-bottom: 12px;
+  font-size: 12px;
+}
+
+.info-banner {
+  padding: 8px 12px;
+  background: #e8f4fd;
+  color: var(--win-accent);
+  border-radius: var(--win-radius-sm);
+  margin-bottom: 12px;
+  font-size: 12px;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--win-text-tertiary);
+  gap: 8px;
+}
+
+.empty-state .hint {
+  font-size: 12px;
+  color: var(--win-accent);
+}
